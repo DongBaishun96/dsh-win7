@@ -42,3 +42,19 @@ index 21dc5de..b7ffe93 100644
    import("//build/config/win/visual_studio_version.gni")
    copy("copy_dxil_dll") {
      sources =
+diff --git a/src/dawn/tests/BUILD.gn b/src/dawn/tests/BUILD.gn
+index 53ab2657f..cf07d97e2 100644
+--- a/src/dawn/tests/BUILD.gn
++++ b/src/dawn/tests/BUILD.gn
+@@ -140,8 +140,10 @@ template("dawn_test") {
+         if (!defined(deps)) {
+           deps = []
+         }
++        if (dawn_use_dxc_signing_dll) {
++          deps += [ "${dawn_dxc_gn_dir}:copy_dxil_dll" ]
++        }
+         deps += [
+-          "${dawn_dxc_gn_dir}:copy_dxil_dll",
+           "${dawn_dxc_gn_dir}:dxcompiler",
+         ]
+       } else {
