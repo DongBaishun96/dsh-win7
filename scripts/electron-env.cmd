@@ -18,3 +18,6 @@ set GIT_CONFIG_KEY_2=core.filemode
 set GIT_CONFIG_VALUE_2=false
 rem Claude Code's shells set this; depot_tools' .bat wrappers call helpers from the current directory.
 set NoDefaultCurrentDirectoryInExePath=
+rem tool_wrapper.py reads out\Release\environment.x64 (written as UTF-8, with non-ASCII PATH entries)
+rem with Python's locale codec; on a zh-CN system that is GBK and fails the asm steps.
+set PYTHONUTF8=1
